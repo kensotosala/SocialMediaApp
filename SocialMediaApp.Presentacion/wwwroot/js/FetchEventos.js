@@ -183,7 +183,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 .then((data) => {
                     console.log("Evento creado con éxito:", data);
                     alert("Evento creado exitosamente!");
-                    $("#eventFormModal").modal("hide");
+                    bootstrap.Modal.getOrCreateInstance(document.getElementById("eventFormModal")).hide();
 
                     // Optional: Refresh events or update UI
                     if (typeof cargarEventos === "function") {

@@ -1,8 +1,97 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Community, in pixels";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="home-shell">
+    <section class="hero-panel" aria-labelledby="hero-title">
+        <div class="hero-copy">
+            <p class="eyebrow"><span class="status-pixel" aria-hidden="true"></span> COMMUNITY PLATFORM / 01</p>
+            <h1 id="hero-title">Make plans.<br /><span>Meet often.</span></h1>
+            <p class="hero-description">
+                Make time for your people. Plan a get-together, invite your circle,
+                and keep every update in one place.
+            </p>
+            <div class="hero-actions">
+                <button type="button" class="btn custom-button hero-button" data-bs-toggle="modal" data-bs-target="#eventFormModal">
+                    Create an event <span aria-hidden="true">↗</span>
+                </button>
+                <a class="text-action" href="#workspace">Explore the workspace <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-footnote">
+                <span class="footnote-stamp">OPEN<br />INVITE</span>
+                <span>A little less scrolling.<br /><strong>A lot more showing up.</strong></span>
+            </div>
+        </div>
+
+        <div class="hero-art" role="img" aria-label="Pixel-art illustration of a community meetup">
+            <div class="art-topline">
+                <span><i class="art-status" aria-hidden="true"></i> SOCIAL PIXEL CLUB</span>
+                <span>NO. 001</span>
+            </div>
+            <div class="art-canvas" aria-hidden="true">
+                <span class="pixel-sun"></span>
+                <div class="pixel-cloud pixel-cloud-one"></div>
+                <div class="pixel-cloud pixel-cloud-two"></div>
+                <div class="pixel-buildings">
+                    <span class="building building-one"><i></i><i></i><i></i></span>
+                    <span class="building building-two"><i></i><i></i><i></i><i></i></span>
+                    <span class="building building-three"><i></i><i></i></span>
+                </div>
+                <div class="pixel-people">
+                    <span class="pixel-person person-one"></span>
+                    <span class="pixel-person person-two"></span>
+                    <span class="pixel-person person-three"></span>
+                </div>
+                <div class="pixel-ground"></div>
+                <span class="art-spark spark-one">+</span>
+                <span class="art-spark spark-two">+</span>
+            </div>
+            <div class="art-caption">
+                <span>MAKE SOMETHING TOGETHER</span>
+                <span class="caption-arrow" aria-hidden="true">→</span>
+            </div>
+            <div class="art-sticker">MEET<br />OFTEN!</div>
+        </div>
+    </section>
+
+    <section class="workspace-section" id="workspace" aria-labelledby="workspace-title">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">YOUR COMMUNITY TOOLKIT</p>
+                <h2 id="workspace-title">Everything in its place.</h2>
+            </div>
+            <span class="section-index">THREE WAYS TO STAY IN THE LOOP</span>
+        </div>
+
+        <div class="feature-grid">
+            <article class="feature-card">
+                <div class="feature-card-top"><span class="feature-number">01</span><span class="feature-symbol" aria-hidden="true">[ ]</span></div>
+                <h3>Events</h3>
+                <p>Make a plan, set the details, and give your next gathering a home.</p>
+                <span class="feature-label">PLAN TOGETHER</span>
+            </article>
+            <article class="feature-card feature-card-yellow">
+                <div class="feature-card-top"><span class="feature-number">02</span><span class="feature-symbol" aria-hidden="true">→</span></div>
+                <h3>Invitations</h3>
+                <p>Bring people into the plan and keep their responses close by.</p>
+                <span class="feature-label">BRING YOUR CIRCLE</span>
+            </article>
+            <article class="feature-card">
+                <div class="feature-card-top"><span class="feature-number">03</span><span class="feature-symbol" aria-hidden="true">!</span></div>
+                <h3>Notifications</h3>
+                <p>Catch important updates without losing track of what matters.</p>
+                <span class="feature-label">STAY IN THE LOOP</span>
+            </article>
+        </div>
+    </section>
+
+    <section class="closing-banner" aria-label="Create your next event">
+        <div>
+            <p class="eyebrow">YOUR PEOPLE ARE OUT THERE</p>
+            <h2>Make the first move.</h2>
+        </div>
+        <button type="button" class="btn custom-button closing-button" data-bs-toggle="modal" data-bs-target="#eventFormModal">
+            Start a new event <span aria-hidden="true">↗</span>
+        </button>
+    </section>
 </div>
