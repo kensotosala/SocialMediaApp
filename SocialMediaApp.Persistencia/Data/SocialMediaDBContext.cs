@@ -1,19 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 
 namespace SocialMediaApp.Persistencia.Data;
 
 public partial class SocialMediaDBContext : DbContext
 {
-
-    private readonly IConfiguration _configuration;
-
-    public SocialMediaDBContext(DbContextOptions<SocialMediaDBContext> options, IConfiguration configuration)
+    public SocialMediaDBContext(DbContextOptions<SocialMediaDBContext> options)
         : base(options)
     {
-        _configuration = configuration;
     }
 
     public virtual DbSet<Amistade> Amistades { get; set; }
@@ -42,13 +37,11 @@ public partial class SocialMediaDBContext : DbContext
 
     public virtual DbSet<Usuario> Usuarios { get; set; }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        => optionsBuilder.UseSqlServer("Server=TYRON;Database=SocialMediaDB;Trusted_Connection=True;Encrypt=False;");
-
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Amistade>(entity =>
         {
+            entity.ToTable("Amistades");
             entity.HasKey(e => e.AmistadId).HasName("PK__Amistade__8668448B2952CBB0");
 
             entity.Property(e => e.AmistadId).HasColumnName("AmistadID");
@@ -56,7 +49,7 @@ public partial class SocialMediaDBContext : DbContext
             entity.Property(e => e.Estado).HasMaxLength(50);
             entity.Property(e => e.FechaAceptacion).HasColumnType("datetime");
             entity.Property(e => e.FechaSolicitud)
-                .HasDefaultValueSql("(getdate())")
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
                 .HasColumnType("datetime");
             entity.Property(e => e.UsuarioId).HasColumnName("UsuarioID");
 
@@ -77,7 +70,7 @@ public partial class SocialMediaDBContext : DbContext
 
             entity.Property(e => e.AutenticacionId).HasColumnName("AutenticacionID");
             entity.Property(e => e.FechaAutenticacion)
-                .HasDefaultValueSql("(getdate())")
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
                 .HasColumnType("datetime");
             entity.Property(e => e.ProveedorId).HasColumnName("ProveedorID");
             entity.Property(e => e.Token).HasMaxLength(255);
@@ -94,11 +87,12 @@ public partial class SocialMediaDBContext : DbContext
 
         modelBuilder.Entity<Comentario>(entity =>
         {
+            entity.ToTable("Comentarios");
             entity.HasKey(e => e.ComentarioId).HasName("PK__Comentar__F184495802EA4568");
 
             entity.Property(e => e.ComentarioId).HasColumnName("ComentarioID");
             entity.Property(e => e.FechaComentario)
-                .HasDefaultValueSql("(getdate())")
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
                 .HasColumnType("datetime");
             entity.Property(e => e.PublicacionId).HasColumnName("PublicacionID");
             entity.Property(e => e.UsuarioId).HasColumnName("UsuarioID");
@@ -114,11 +108,12 @@ public partial class SocialMediaDBContext : DbContext
 
         modelBuilder.Entity<Evento>(entity =>
         {
+            entity.ToTable("Eventos");
             entity.HasKey(e => e.EventoId).HasName("PK__Eventos__1EEB5901A310BA9D");
 
             entity.Property(e => e.EventoId).HasColumnName("EventoID");
             entity.Property(e => e.FechaCreacion)
-                .HasDefaultValueSql("(getdate())")
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
                 .HasColumnType("datetime");
             entity.Property(e => e.FechaEvento).HasColumnType("datetime");
             entity.Property(e => e.Titulo).HasMaxLength(255);
@@ -152,13 +147,14 @@ public partial class SocialMediaDBContext : DbContext
 
         modelBuilder.Entity<Mensaje>(entity =>
         {
+            entity.ToTable("Mensajes");
             entity.HasKey(e => e.MensajeId).HasName("PK__Mensajes__FEA0557F6F54DB16");
 
             entity.Property(e => e.MensajeId).HasColumnName("MensajeID");
             entity.Property(e => e.EmisorId).HasColumnName("EmisorID");
             entity.Property(e => e.EsLeido).HasDefaultValue(false);
             entity.Property(e => e.FechaEnvio)
-                .HasDefaultValueSql("(getdate())")
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
                 .HasColumnType("datetime");
             entity.Property(e => e.ReceptorId).HasColumnName("ReceptorID");
 
@@ -173,12 +169,13 @@ public partial class SocialMediaDBContext : DbContext
 
         modelBuilder.Entity<Notificacione>(entity =>
         {
+            entity.ToTable("Notificaciones");
             entity.HasKey(e => e.NotificacionId).HasName("PK__Notifica__BCC120C4A59726B8");
 
             entity.Property(e => e.NotificacionId).HasColumnName("NotificacionID");
             entity.Property(e => e.EsLeida).HasDefaultValue(false);
             entity.Property(e => e.Fecha)
-                .HasDefaultValueSql("(getdate())")
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
                 .HasColumnType("datetime");
             entity.Property(e => e.Tipo).HasMaxLength(50);
             entity.Property(e => e.UsuarioId).HasColumnName("UsuarioID");
@@ -190,12 +187,13 @@ public partial class SocialMediaDBContext : DbContext
 
         modelBuilder.Entity<Pago>(entity =>
         {
+            entity.ToTable("Pagos");
             entity.HasKey(e => e.PagoId).HasName("PK__Pagos__F00B6158AB8AC44C");
 
             entity.Property(e => e.PagoId).HasColumnName("PagoID");
             entity.Property(e => e.Estado).HasMaxLength(50);
             entity.Property(e => e.FechaPago)
-                .HasDefaultValueSql("(getdate())")
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
                 .HasColumnType("datetime");
             entity.Property(e => e.Monto).HasColumnType("decimal(10, 2)");
             entity.Property(e => e.UsuarioId).HasColumnName("UsuarioID");
@@ -219,12 +217,13 @@ public partial class SocialMediaDBContext : DbContext
 
         modelBuilder.Entity<Publicacione>(entity =>
         {
+            entity.ToTable("Publicaciones");
             entity.HasKey(e => e.PublicacionId).HasName("PK__Publicac__10DF15AA45ECF1BE");
 
             entity.Property(e => e.PublicacionId).HasColumnName("PublicacionID");
             entity.Property(e => e.Enlace).HasMaxLength(255);
             entity.Property(e => e.FechaPublicacion)
-                .HasDefaultValueSql("(getdate())")
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
                 .HasColumnType("datetime");
             entity.Property(e => e.Imagen).HasMaxLength(255);
             entity.Property(e => e.UsuarioId).HasColumnName("UsuarioID");
@@ -236,6 +235,7 @@ public partial class SocialMediaDBContext : DbContext
 
         modelBuilder.Entity<Reaccione>(entity =>
         {
+            entity.ToTable("Reacciones");
             entity.HasKey(e => e.ReaccionId).HasName("PK__Reaccion__EAF7E4CA620954E5");
 
             entity.Property(e => e.ReaccionId).HasColumnName("ReaccionID");
@@ -261,7 +261,7 @@ public partial class SocialMediaDBContext : DbContext
             entity.Property(e => e.RecuperacionId).HasColumnName("RecuperacionID");
             entity.Property(e => e.FechaExpiracion).HasColumnType("datetime");
             entity.Property(e => e.FechaSolicitud)
-                .HasDefaultValueSql("(getdate())")
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
                 .HasColumnType("datetime");
             entity.Property(e => e.Token).HasMaxLength(255);
             entity.Property(e => e.UsuarioId).HasColumnName("UsuarioID");
@@ -284,7 +284,7 @@ public partial class SocialMediaDBContext : DbContext
             entity.Property(e => e.Email).HasMaxLength(100);
             entity.Property(e => e.EsPremium).HasDefaultValue(false);
             entity.Property(e => e.FechaRegistro)
-                .HasDefaultValueSql("(getdate())")
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
                 .HasColumnType("datetime");
             entity.Property(e => e.FotoPerfil).HasMaxLength(255);
             entity.Property(e => e.Intereses).HasMaxLength(255);

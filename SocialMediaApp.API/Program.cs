@@ -1,7 +1,7 @@
 using SocialMediaApp.Persistencia.Servicios;
 using SocialMediaApp.Persistencia.Data;
 using Microsoft.EntityFrameworkCore;
-using System.Text.Json.Serialization;
+using Microsoft.Data.Sqlite;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,13 +15,17 @@ builder.Services.AddControllers()
 //llamar al metodo que inyecta nuestras dependencias
 InyectarDependencias.ConfiguracionServicios(builder.Services);
 
-
-//Configurar la conexion string
+var connectionString = builder.Configuration.GetConnectionString("SocialMediaDB")
+    ?? "Data Source=SocialMediaDB.db";
+var sqliteConnection = new SqliteConnectionStringBuilder(connectionString);
+if (!Path.IsPathRooted(sqliteConnection.DataSource) && sqliteConnection.DataSource != ":memory:")
+{
+    sqliteConnection.DataSource = Path.Combine(builder.Environment.ContentRootPath, sqliteConnection.DataSource);
+}
 builder.Services.AddDbContext<SocialMediaDBContext>(
-    options => options.UseSqlServer(builder.Configuration.GetConnectionString("SocialMediaDB"))
+    options => options.UseSqlite(sqliteConnection.ToString())
     );
 
-builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -37,6 +41,28 @@ builder.Services.AddCors(options =>
 
 
 var app = builder.Build();
+
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<SocialMediaDBContext>();
+    await db.Database.EnsureCreatedAsync();
+
+    var demoUserExists = await db.Usuarios.AnyAsync(user =>
+        user.NombreUsuario == "demo" || user.Email == "demo@socialmedia.local");
+    if (!demoUserExists)
+    {
+        db.Usuarios.Add(new Usuario
+        {
+            NombreUsuario = "demo",
+            Email = "demo@socialmedia.local",
+            Contraseña = "Demo123!",
+            Biografia = "Cuenta de demostración de SocialMediaApp",
+            EsPremium = false,
+            FechaRegistro = DateTime.UtcNow
+        });
+        await db.SaveChangesAsync();
+    }
+}
 
 app.UseCors("AllowAll");
 
